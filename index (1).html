@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CP Ledger</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src https://api.github.com">
+<style>
+:root{color-scheme:dark;--bg:#0c1214;--p:#131c1f;--b:#263539;--t:#e8f0ef;--m:#94a8a8;--a:#2ec4b6;--q:#2ec4b6;--gr:#4cc38a;--y:#e9c46a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:20px}h1{font-size:22px;margin:0}
+input,select,textarea,button{font:inherit;color:var(--t);background:var(--bg);border:1px solid var(--b);border-radius:6px;padding:8px 10px}
+textarea{width:100%;min-height:220px;font:13px/1.5 Consolas,ui-monospace,monospace;tab-size:4}
+button{cursor:pointer;background:var(--p)}button:hover{border-color:var(--a)}:focus-visible{outline:2px solid var(--a)}
+a{color:var(--a)}.m{color:var(--m)}.r{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.r>.g{flex:1;min-width:140px}
+nav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--b);margin:16px 0}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--m)}
+nav button.on{color:var(--t);border-bottom-color:var(--a)}
+.item{background:var(--p);border:1px solid var(--b);border-left:3px solid var(--a);border-radius:6px;padding:10px 12px;margin:8px 0}
+pre{overflow:auto;background:var(--bg);padding:10px;border-radius:6px;font-size:13px}
+.login{max-width:380px;margin:10vh auto}.login input,.login button{width:100%;margin-bottom:10px}
+h1{color:var(--q);letter-spacing:.3px}
+.top{border-bottom:2px solid;border-image:linear-gradient(90deg,var(--q),var(--gr),var(--y)) 1;padding-bottom:12px}
+nav.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;border:0}
+nav.pl button{display:flex;align-items:center;gap:10px;padding:12px;background:var(--p);border:1px solid var(--b);border-radius:10px;color:var(--t)}
+nav.pl button.on{border-color:var(--a);box-shadow:inset 0 -3px var(--a)}
+nav.pl i{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:8px;border:1px solid var(--c);color:var(--c);font:700 13px Consolas,monospace}
+nav.pl button.on i{background:var(--c);color:var(--bg)}
+nav.sw{border:0;gap:8px}nav.sw button{border:1px solid var(--b);border-radius:99px;padding:7px 22px}
+nav.sw button.on{background:var(--a);border-color:var(--a);color:var(--bg);font-weight:600}
+.add,.login button{background:var(--q);border-color:var(--q);color:var(--bg);font-weight:600}
+.add:hover,.login button:hover{filter:brightness(1.1)}
+form#f,.login{background:var(--p);border:1px solid var(--b);border-radius:12px;padding:6px 16px}
+.login{padding:22px;border-top:3px solid var(--q)}
+[role=status]{color:var(--y)}.item{border-radius:10px}
+</style></head><body><main id="app"></main>
+<script>
+const PL={codeforces:['Codeforces','#2ec4b6','CF'],codechef:['CodeChef','#e9c46a','CC'],atcoder:['AtCoder','#4cc38a','AC'],leetcode:['LeetCode','#f2b84b','LC'],cses:['CSES','#56d4dd','CS']};
+const EXT={'C++':'cpp',Python:'py',Java:'java',C:'c',JavaScript:'js'};
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const link=u=>/^https?:\/\//i.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">Open</a>`:'';
+let cfg=null,data={items:[]},pf='codeforces',tab='problems',edit=null,msg='',busy=false;
+const b64=s=>{let o='';new TextEncoder().encode(s).forEach(c=>o+=String.fromCharCode(c));return btoa(o)};
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+
+async function gh(path,opt={}){
+  const r=await fetch(`https://api.github.com/repos/${cfg.user}/${cfg.repo}${path}`,{cache:'no-store',...opt,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'}});
+  if(r.status==404&&!opt.method&&path)return null;
+  if(!r.ok)throw Error({401:'GitHub rejected the token.',403:'The token needs Contents: read and write access.',404:'Repository not found, or the token cannot access it.',409:'GitHub was busy. Save again.'}[r.status]||'GitHub error '+r.status);
+  return r.json();
+}
+async function getFile(p){const f=await gh('/contents/'+p);return f&&{sha:f.sha,text:unb64(f.content)}}
+async function putFile(p,text,note){
+  const old=await gh('/contents/'+p);
+  await gh('/contents/'+p,{method:'PUT',body:JSON.stringify({message:note,content:b64(text),sha:old?.sha})});
+}
+async function load(){const f=await getFile('data.json');data=f?JSON.parse(f.text):{items:[]}}
+async function commit(change,note){
+  await load();change(data.items);
+  await putFile('data.json',JSON.stringify(data,null,2),note);
+}
+
+function login(err=''){
+  app.innerHTML=`<form class="login" id="lf"><h1>CP Ledger</h1><p class="m">Sign in with your GitHub details. Everything you save is committed to your repository.</p>
+  <input name="user" placeholder="GitHub username" required><input name="repo" placeholder="Repository name" required>
+  <input name="token" type="password" placeholder="Fine-grained access token" required><button>Sign in</button><p role="alert">${esc(err)}</p></form>`;
+  $('#lf').onsubmit=async e=>{e.preventDefault();cfg=Object.fromEntries(new FormData(e.target));for(const k in cfg)cfg[k]=cfg[k].trim();e.submitter.disabled=true;
+    try{await gh('');await load();try{sessionStorage.setItem('cfg',JSON.stringify(cfg))}catch{}render()}catch(x){cfg=null;login(x.message)}};
+}
+
+function render(){
+  const list=data.items.filter(i=>i.pf==pf&&i.kind==tab),isP=tab=='problems',x=list.find(i=>i.id==edit)||{};
+  document.documentElement.style.setProperty('--a',PL[pf][1]);
+  const f=(n,ph,type='text')=>`<input class="g" name="${n}" type="${type}" placeholder="${ph}" aria-label="${ph}" value="${esc(x[n])}" ${n=='name'?'required':''}>`;
+  const sel=(n,opts)=>`<select name="${n}">${opts.map(o=>`<option ${x[n]==o?'selected':''}>${o}</option>`).join('')}</select>`;
+  app.innerHTML=`<div class="r top"><h1 class="g">CP Ledger</h1><span class="m">${esc(cfg.user+'/'+cfg.repo)}</span><button id="out">Sign out</button></div>
+  <nav class="pl">${Object.entries(PL).map(([k,v])=>`<button data-pf="${k}" class="${k==pf?'on':''}" aria-pressed="${k==pf}" style="--c:${v[1]}"><i aria-hidden="true">${v[2]}</i>${v[0]}</button>`).join('')}</nav>
+  <nav class="sw">${['problems','contests'].map(k=>`<button data-tab="${k}" class="${k==tab?'on':''}">${k=='problems'?'Problems':'Contests'}</button>`).join('')}</nav>
+  <form id="f"><div class="r">${f('name',isP?'Problem name':'Contest name')}${f('url','Link')}${isP?f('tags','Topic or rating')+sel('status',['Solved','To upsolve'])+sel('lang',Object.keys(EXT)):f('date','Date','date')+f('rank','Rank')+f('solved','Problems solved')}</div>
+  ${isP?`<textarea name="code" placeholder="Paste your code" aria-label="Code" spellcheck="false">${esc(x.code)}</textarea>`:`<div class="r">${f('note','Notes')}</div>`}
+  <div class="r"><button class="add">${edit?'Save changes':isP?'Add problem':'Add contest'}</button>${edit?'<button type="button" id="cancel">Cancel</button>':''}<span role="status">${esc(msg)}</span></div></form>
+  ${list.slice().reverse().map(i=>`<div class="item"><div class="r"><b class="g">${esc(i.name)}</b>${link(i.url)}<button data-edit="${i.id}">Edit</button><button data-del="${i.id}">Delete</button></div>
+  <div class="m">${esc((isP?[i.tags,i.status,i.lang]:[i.date,i.rank&&'Rank '+i.rank,i.solved&&i.solved+' solved',i.note]).filter(Boolean).join(', '))}</div>
+  ${i.code?`<details><summary>View code</summary><pre>${esc(i.code)}</pre></details>`:''}</div>`).join('')||`<p class="m">No ${tab} here yet. Add your first one above.</p>`}`;
+  $('#f').onsubmit=save;
+}
+
+async function run(job,done){
+  if(busy)return false;busy=true;msg='Saving to GitHub…';status();
+  try{await job();msg=done;return true}catch(e){msg=e.message;return false}finally{busy=false;status()}
+}
+const status=()=>{const s=$('[role=status]');if(s)s.textContent=msg};
+
+async function save(e){
+  e.preventDefault();
+  const v=Object.fromEntries(new FormData(e.target)),id=edit||Date.now().toString(36),at=pf,kind=tab;
+  const item={...data.items.find(i=>i.id==id),...v,id,pf:at,kind};
+  if(await run(async()=>{
+    if(item.code){const slug=item.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,50);
+      item.file=`solutions/${at}/${slug}-${id}.${EXT[item.lang]}`;
+      await putFile(item.file,item.code,'Save solution: '+item.name)}
+    await commit(a=>{const n=a.findIndex(i=>i.id==id);n<0?a.push(item):a[n]=item},'Update '+item.name);
+  },'Saved to GitHub.')){edit=null;render()}
+}
+
+app.onclick=async e=>{
+  const b=e.target.closest('button');if(!b||busy)return;const d=b.dataset;
+  if(d.pf||d.tab){pf=d.pf||pf;tab=d.tab||tab;edit=null;msg='';render()}
+  else if(d.edit){edit=d.edit;msg='';render();scrollTo(0,0)}
+  else if(b.id=='cancel'){edit=null;render()}
+  else if(b.id=='out'){try{sessionStorage.clear()}catch{}cfg=null;data={items:[]};login()}
+  else if(d.del){
+    if(b.textContent!='Confirm delete'){b.textContent='Confirm delete';return}
+    await run(()=>commit(a=>{const n=a.findIndex(i=>i.id==d.del);if(n>=0)a.splice(n,1)},'Delete entry'),'Deleted. Any code file stays in your repo.');render()}
+};
+
+(async()=>{try{cfg=JSON.parse(sessionStorage.getItem('cfg'))}catch{}
+  if(!cfg)return login();try{await load();render()}catch(e){cfg=null;login(e.message)}})();
+</script></body></html>
