@@ -11,6 +11,18 @@
       "pf": "codeforces",
       "kind": "problems",
       "file": "ascii-art-contest-my2wuuxc.c"
+    },
+    {
+      "name": "Apartments",
+      "url": "",
+      "tags": "",
+      "status": "Solved",
+      "lang": "C",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint cmp(const void *a , const void *b){\n    return (*(int *)a - *(int *)b);\n}\nint main(){\n    int n , m , k;\n    scanf(\"%d %d %d\",&n , &m , &k);\n    int a[n],b[m];\n    for(int i = 0 ; i < n ; i++){\n        scanf(\"%d\",&a[i]);\n    }\n    for(int i = 0 ; i < m ; i++){\n        scanf(\"%d\",&b[i]);\n    }\n    qsort(a, n, sizeof(int), cmp);\n    qsort(b, m, sizeof(int), cmp);\n    int i = 0 , j = 0 , ans = 0;\n    while(i < n && j < m){\n        if(b[j] < a[i]-k){\n            j++;\n        }\n        else if(b[j] > a[i]+k){\n            i++;\n        }\n        else{\n            ans++;\n            i++;\n            j++;\n        }\n    }\n    printf(\"%d\",ans);\n    return 0;\n}",
+      "id": "my3bfl6n",
+      "pf": "cses",
+      "kind": "problems",
+      "file": "apartments-my3bfl6n.c"
     }
   ]
 }
