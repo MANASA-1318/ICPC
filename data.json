@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "name": "ASCII art contest",
+      "url": "",
+      "tags": "",
+      "status": "Solved",
+      "lang": "C",
+      "code": "#include <stdio.h>\nint main()\n{\n    int g,c,l;\n    scanf(\"%d %d %d\",&g,&c,&l);\n    if(g>c){\n        int temp = g;\n        g = c;\n        c = temp;\n    }\n    if(c>l){\n        int temp = c;\n        c = l;\n        l = temp;\n    }\n    if(g>c){\n        int temp = g;\n        g = c;\n        c = temp;\n    }\n    if(l - g >= 10){\n        printf(\"check again\\n\");\n    }\n    else{\n        printf(\"final %d\\n\",c);\n    }\n    return 0;\n}",
+      "id": "my2wuuxc",
+      "pf": "codeforces",
+      "kind": "problems",
+      "file": "ascii-art-contest-my2wuuxc.c"
+    }
+  ]
+}
