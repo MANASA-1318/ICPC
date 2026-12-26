@@ -35,6 +35,18 @@
       "pf": "codeforces",
       "kind": "problems",
       "file": "maths-and-physics-my44s1y0.cpp"
+    },
+    {
+      "name": "ferris wheel",
+      "url": "",
+      "tags": "",
+      "status": "Solved",
+      "lang": "C",
+      "code": "\n#include <stdio.h>\n#include <stdlib.h>\n\nint cmp(const void *a, const void *b) {\n    int x = *(int *)a;\n    int y = *(int *)b;\n\n    return (x > y) - (x < y);\n}\n\nint main() {\n    int n, x;\n    scanf(\"%d %d\", &n, &x);\n\n    int a[n];\n\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &a[i]);\n    }\n\n    qsort(a, n, sizeof(int), cmp);\n\n    int i = 0, j = n - 1;\n    int ans = 0;\n\n    while (i <= j) {\n        if (a[i] + a[j] <= x) {\n            i++;\n            j--;\n        } else {\n            j--;\n        }\n\n        ans++;\n    }\n\n    printf(\"%d\\n\", ans);\n\n    return 0;\n}\n",
+      "id": "my485nxw",
+      "pf": "cses",
+      "kind": "problems",
+      "file": "ferris-wheel-my485nxw.c"
     }
   ]
 }
