@@ -48,5 +48,14 @@
       "kind": "problems",
       "file": "ferris-wheel-my485nxw.c"
     }
-  ]
+  ],
+  "book": {
+    "marks": [
+      {
+        "id": "my4ltjku",
+        "page": 1,
+        "note": "pg(5) ...efficient input and output"
+      }
+    ]
+  }
 }
