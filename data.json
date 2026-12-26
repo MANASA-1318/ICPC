@@ -83,6 +83,18 @@
       "pf": "leetcode",
       "kind": "problems",
       "file": "fizzbuzz-my4s594u.cpp"
+    },
+    {
+      "name": "MissingNumber",
+      "url": "",
+      "tags": "",
+      "status": "Solved",
+      "lang": "C++",
+      "code": "class Solution {\npublic:\n    int missingNumber(vector<int>& nums) {\n        int n = nums.size();\n        int sum = 0;\n        for(int i = 0 ; i < n ; i++){\n            sum += nums[i];\n        }\n        int originalsum = (n*(n+1))/2;\n        return originalsum-sum;\n    }\n};",
+      "id": "my4sefp7",
+      "pf": "leetcode",
+      "kind": "problems",
+      "file": "missingnumber-my4sefp7.cpp"
     }
   ],
   "book": {
