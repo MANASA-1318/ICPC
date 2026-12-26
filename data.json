@@ -47,6 +47,18 @@
       "pf": "cses",
       "kind": "problems",
       "file": "ferris-wheel-my485nxw.c"
+    },
+    {
+      "name": "watermelon",
+      "url": "",
+      "tags": "",
+      "status": "Solved",
+      "lang": "C++",
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int w;\n    cin >> w;\n    if(w > 2 && w % 2 == 0){\n        cout << \"YES\"<<'\\n';\n    }\n    else{\n        cout << \"NO\" << '\\n';\n    }\n}",
+      "id": "my4o6beu",
+      "pf": "codeforces",
+      "kind": "problems",
+      "file": "watermelon-my4o6beu.cpp"
     }
   ],
   "book": {
