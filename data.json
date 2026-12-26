@@ -23,6 +23,18 @@
       "pf": "cses",
       "kind": "problems",
       "file": "apartments-my3bfl6n.c"
+    },
+    {
+      "name": "Maths and Physics",
+      "url": "",
+      "tags": "",
+      "status": "Solved",
+      "lang": "C++",
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int t;\n    cin >> t;\n    while(t--){\n        int n;\n        cin >> n;\n        vector<int> a(n);\n        for(int i = 0 ; i < n ; i++){\n            cin >> a[i];\n        }\n        int sum = 0;\n        for(int i = 0 ; i < n ; i++){\n            sum += a[i];\n        }\n        if(sum == n){\n            cout << -1 <<'\\n';\n        }\n        else if(sum == a[0] + a[n-1] + n-2){\n            cout << sum - (n-1) <<'\\n';\n        }\n        else{\n            cout << sum - 1 << '\\n';\n        }\n    }\n    return 0;\n}",
+      "id": "my44s1y0",
+      "pf": "codeforces",
+      "kind": "problems",
+      "file": "maths-and-physics-my44s1y0.cpp"
     }
   ]
 }
