@@ -50,6 +50,12 @@
     }
   ],
   "book": {
-    "marks": []
+    "marks": [
+      {
+        "id": "my4lv92i",
+        "page": 5,
+        "note": "input and output efficiency"
+      }
+    ]
   }
 }
