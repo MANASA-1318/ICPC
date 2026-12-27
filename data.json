@@ -142,6 +142,18 @@
       "pf": "leetcode",
       "kind": "problems",
       "file": "traffic-signal-color-my63825v.cpp"
+    },
+    {
+      "name": "Power of Two",
+      "url": "",
+      "tags": "",
+      "status": "Solved",
+      "lang": "C++",
+      "code": "class Solution {\npublic:\n    bool isPowerOfTwo(int n) {\n        return n > 0 && ((n & (n - 1)) == 0);\n    }\n};",
+      "id": "my63pifj",
+      "pf": "leetcode",
+      "kind": "problems",
+      "file": "power-of-two-my63pifj.cpp"
     }
   ],
   "book": {
