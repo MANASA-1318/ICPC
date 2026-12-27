@@ -118,6 +118,18 @@
       "pf": "codeforces",
       "kind": "problems",
       "file": "theater-square-my62tu5e.cpp"
+    },
+    {
+      "name": "Domino Piling",
+      "url": "",
+      "tags": "",
+      "status": "Solved",
+      "lang": "C++",
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int m , n;\n    cin >> m >> n;\n    cout << (n * m) / 2;\n    return 0;\n}",
+      "id": "my6327yx",
+      "pf": "codeforces",
+      "kind": "problems",
+      "file": "domino-piling-my6327yx.cpp"
     }
   ],
   "book": {
