@@ -166,6 +166,18 @@
       "pf": "leetcode",
       "kind": "problems",
       "file": "two-sum-my63r36j.cpp"
+    },
+    {
+      "name": "Median in sorted array",
+      "url": "",
+      "tags": "hard",
+      "status": "To upsolve",
+      "lang": "C++",
+      "code": "class Solution {\npublic:\n    double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {\n        int m = nums1.size();\n        int n = nums2.size();\n\n        int i = 0, j = 0;\n        vector<int> a;\n\n        while(i < m && j < n) {\n            if(nums1[i] < nums2[j]) {\n                a.push_back(nums1[i]);\n                i++;\n            }\n            else {\n                a.push_back(nums2[j]);\n                j++;\n            }\n        }\n\n        while(i < m) {\n            a.push_back(nums1[i]);\n            i++;\n        }\n\n        while(j < n) {\n            a.push_back(nums2[j]);\n            j++;\n        }\n\n        int x = a.size();\n\n        if(x % 2 != 0) {\n            return a[x / 2];\n        }\n        else {\n            return ((double)a[x / 2 - 1] + a[x / 2]) / 2;\n        }\n    }\n};",
+      "id": "my651qbu",
+      "pf": "leetcode",
+      "kind": "problems",
+      "file": "median-in-sorted-array-my651qbu.cpp"
     }
   ],
   "book": {
