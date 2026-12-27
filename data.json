@@ -106,6 +106,18 @@
       "id": "my5fw3nj",
       "pf": "leetcode",
       "kind": "contests"
+    },
+    {
+      "name": "Theater Square",
+      "url": "",
+      "tags": "",
+      "status": "Solved",
+      "lang": "C++",
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    long long int n , m , a;\n    cin >> n >> m >> a;\n    long long x = n/a;\n    long long y = m/a;\n    if(n % a != 0){\n        x++;\n    }\n    if(m % a != 0){\n        y++;\n    }\n    cout << x*y;\n}",
+      "id": "my62tu5e",
+      "pf": "codeforces",
+      "kind": "problems",
+      "file": "theater-square-my62tu5e.cpp"
     }
   ],
   "book": {
