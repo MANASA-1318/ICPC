@@ -130,6 +130,18 @@
       "pf": "codeforces",
       "kind": "problems",
       "file": "domino-piling-my6327yx.cpp"
+    },
+    {
+      "name": "Traffic signal color",
+      "url": "",
+      "tags": "",
+      "status": "Solved",
+      "lang": "C++",
+      "code": "class Solution {\npublic:\n    string trafficSignal(int timer) {\n        if(timer == 0){\n            return \"Green\";\n        }\n        else if(timer == 30){\n            return \"Orange\";\n        }\n        else if(timer > 30 && timer <= 90){\n            return \"Red\";\n        }\n        else{\n            return \"Invalid\";\n        }\n    }\n};",
+      "id": "my63825v",
+      "pf": "leetcode",
+      "kind": "problems",
+      "file": "traffic-signal-color-my63825v.cpp"
     }
   ],
   "book": {
