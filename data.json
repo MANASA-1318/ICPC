@@ -190,6 +190,18 @@
       "pf": "codeforces",
       "kind": "problems",
       "file": "tired-knights-my65joim.cpp"
+    },
+    {
+      "name": "Quiet hour",
+      "url": "",
+      "tags": "",
+      "status": "Solved",
+      "lang": "C++",
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int t;\n    cin >> t;\n    while(t--){\n        int a , d , l , r , k;\n        cin >> a >> d >> l >> r >>  k;\n        if(a <= r && a >= l){\n            a = r + 1;\n        }\n        int count = 1;\n        while(count < k){\n            a += d;\n            if(a <= r && a >= l){\n                a = r + 1;\n            }\n            count++;\n        }\n        cout << a << '\\n';\n    }\n}",
+      "id": "my7dmq8a",
+      "pf": "codeforces",
+      "kind": "problems",
+      "file": "quiet-hour-my7dmq8a.cpp"
     }
   ],
   "book": {
