@@ -40,7 +40,10 @@
       "id": "my44s1y0",
       "pf": "codeforces",
       "kind": "problems",
-      "file": "maths-and-physics-my44s1y0.cpp"
+      "topics": "implementation",
+      "files": [
+        "solved/implementation/maths-and-physics-my44s1y0.cpp"
+      ]
     },
     {
       "name": "ferris wheel",
