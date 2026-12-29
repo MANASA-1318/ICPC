@@ -25,9 +25,9 @@
       "id": "my3bfl6n",
       "pf": "cses",
       "kind": "problems",
-      "topics": "implementation",
+      "topics": "sorting-and-sea",
       "files": [
-        "implementation/apartments-my3bfl6n.c"
+        "sorting-and-sea/apartments-my3bfl6n.c"
       ]
     },
     {
