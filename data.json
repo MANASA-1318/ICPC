@@ -70,7 +70,10 @@
       "id": "my4o6beu",
       "pf": "codeforces",
       "kind": "problems",
-      "file": "watermelon-my4o6beu.cpp"
+      "topics": "implementation",
+      "files": [
+        "solved/implementation/watermelon-my4o6beu.cpp"
+      ]
     },
     {
       "name": "way too long words",
