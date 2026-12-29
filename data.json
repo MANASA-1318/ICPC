@@ -231,7 +231,10 @@
       "id": "my65joim",
       "pf": "codeforces",
       "kind": "problems",
-      "file": "tired-knights-my65joim.cpp"
+      "topics": "implementation",
+      "files": [
+        "solved/implementation/tired-knights-my65joim.cpp"
+      ]
     },
     {
       "name": "Quiet hour",
