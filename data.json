@@ -276,9 +276,9 @@
       "id": "my88tve0",
       "pf": "leetcode",
       "kind": "problems",
-      "topics": "implementation",
+      "topics": "graphs",
       "files": [
-        "implementation/find-the-town-judge-my88tve0.cpp"
+        "graphs/find-the-town-judge-my88tve0.cpp"
       ]
     }
   ],
