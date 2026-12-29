@@ -201,7 +201,10 @@
       "id": "my63r36j",
       "pf": "leetcode",
       "kind": "problems",
-      "file": "two-sum-my63r36j.cpp"
+      "topics": "implementation",
+      "files": [
+        "solved/implementation/two-sum-my63r36j.cpp"
+      ]
     },
     {
       "name": "Median in sorted array",
