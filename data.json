@@ -373,6 +373,21 @@
       "files": [
         "graphs/max-area-of-island-my8kbu5j.cpp"
       ]
+    },
+    {
+      "name": "Island Perimeter",
+      "url": "",
+      "tags": "",
+      "status": "Solved",
+      "lang": "C++",
+      "topics": "graphs",
+      "code": "class Solution {\npublic:\n    int row , col;\n    int dfs(vector<vector<int>>& grid , int i , int j){\n        if(i < 0 || i >= row || j < 0 || j >= col || grid[i][j] == 0)return 1;\n        if(grid[i][j] == 2)return 0;\n        grid[i][j] = 2;\n\n        return dfs(grid , i + 1 , j) + \n               dfs(grid , i - 1 , j) +\n               dfs(grid , i , j + 1) +\n               dfs(grid , i , j - 1);\n    }\n    int islandPerimeter(vector<vector<int>>& grid) {\n        row = grid.size();\n        col = grid[0].size();\n        for(int i = 0 ; i < row ; i++){\n            for(int j = 0 ; j < col ; j++){\n                if(grid[i][j] == 1){\n                    return dfs(grid , i , j);\n                }\n            }\n        }\n        return 0;\n    }\n};",
+      "id": "my8tr768",
+      "pf": "leetcode",
+      "kind": "problems",
+      "files": [
+        "graphs/island-perimeter-my8tr768.cpp"
+      ]
     }
   ],
   "book": {
