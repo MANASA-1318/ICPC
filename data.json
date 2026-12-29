@@ -141,7 +141,10 @@
       "id": "my62tu5e",
       "pf": "codeforces",
       "kind": "problems",
-      "file": "theater-square-my62tu5e.cpp"
+      "topics": "implementation",
+      "files": [
+        "solved/implementation/theater-square-my62tu5e.cpp"
+      ]
     },
     {
       "name": "Domino Piling",
