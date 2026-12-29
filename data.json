@@ -246,7 +246,10 @@
       "id": "my7dmq8a",
       "pf": "codeforces",
       "kind": "problems",
-      "file": "quiet-hour-my7dmq8a.cpp"
+      "topics": "implementation",
+      "files": [
+        "solved/implementation/quiet-hour-my7dmq8a.cpp"
+      ]
     },
     {
       "name": "Minimum Lights to Illuminate Road",
