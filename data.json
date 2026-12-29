@@ -156,7 +156,10 @@
       "id": "my6327yx",
       "pf": "codeforces",
       "kind": "problems",
-      "file": "domino-piling-my6327yx.cpp"
+      "topics": "implementation",
+      "files": [
+        "solved/implementation/domino-piling-my6327yx.cpp"
+      ]
     },
     {
       "name": "Traffic signal color",
