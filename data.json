@@ -313,6 +313,21 @@
       "id": "my8ac7kl",
       "pf": "codechef",
       "kind": "contests"
+    },
+    {
+      "name": "Find the center of Star ",
+      "url": "",
+      "tags": "graphs",
+      "status": "Solved",
+      "lang": "C++",
+      "topics": "graphs",
+      "code": "class Solution {\npublic:\n    int findCenter(vector<vector<int>>& edges) {\n        if((edges[0][0] == edges[1][0]) || (edges[0][0] == edges[1][1])){\n            return edges[0][0];\n        }\n        return edges[0][1];\n    }\n};",
+      "id": "my8ar71x",
+      "pf": "leetcode",
+      "kind": "problems",
+      "files": [
+        "graphs/find-the-center-of-star-my8ar71x.cpp"
+      ]
     }
   ],
   "book": {
