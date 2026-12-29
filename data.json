@@ -276,7 +276,10 @@
       "id": "my88tve0",
       "pf": "leetcode",
       "kind": "problems",
-      "file": "find-the-town-judge-my88tve0.cpp"
+      "topics": "implementation",
+      "files": [
+        "solved/implementation/find-the-town-judge-my88tve0.cpp"
+      ]
     }
   ],
   "book": {
