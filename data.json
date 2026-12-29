@@ -115,7 +115,10 @@
       "id": "my4sefp7",
       "pf": "leetcode",
       "kind": "problems",
-      "file": "missingnumber-my4sefp7.cpp"
+      "topics": "implementation",
+      "files": [
+        "solved/implementation/missingnumber-my4sefp7.cpp"
+      ]
     },
     {
       "name": "weekly contest 534",
