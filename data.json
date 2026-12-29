@@ -261,7 +261,10 @@
       "id": "my7g7tfx",
       "pf": "leetcode",
       "kind": "problems",
-      "file": "minimum-lights-to-illuminate-road-my7g7tfx.cpp"
+      "topics": "implementation",
+      "files": [
+        "upsolve/implementation/minimum-lights-to-illuminate-road-my7g7tfx.cpp"
+      ]
     },
     {
       "name": "Find the town judge",
