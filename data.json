@@ -186,7 +186,10 @@
       "id": "my63pifj",
       "pf": "leetcode",
       "kind": "problems",
-      "file": "power-of-two-my63pifj.cpp"
+      "topics": "implementation",
+      "files": [
+        "solved/implementation/power-of-two-my63pifj.cpp"
+      ]
     },
     {
       "name": "Two Sum",
