@@ -25,7 +25,10 @@
       "id": "my3bfl6n",
       "pf": "cses",
       "kind": "problems",
-      "file": "apartments-my3bfl6n.c"
+      "topics": "implementation",
+      "files": [
+        "solved/implementation/apartments-my3bfl6n.c"
+      ]
     },
     {
       "name": "Maths and Physics",
