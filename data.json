@@ -100,7 +100,10 @@
       "id": "my4s594u",
       "pf": "leetcode",
       "kind": "problems",
-      "file": "fizzbuzz-my4s594u.cpp"
+      "topics": "implementation",
+      "files": [
+        "solved/implementation/fizzbuzz-my4s594u.cpp"
+      ]
     },
     {
       "name": "MissingNumber",
