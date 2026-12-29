@@ -85,7 +85,10 @@
       "id": "my4rt57u",
       "pf": "codeforces",
       "kind": "problems",
-      "file": "way-too-long-words-my4rt57u.cpp"
+      "topics": "implementation",
+      "files": [
+        "solved/implementation/way-too-long-words-my4rt57u.cpp"
+      ]
     },
     {
       "name": "fizzbuzz",
