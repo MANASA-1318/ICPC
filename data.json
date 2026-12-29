@@ -55,7 +55,10 @@
       "id": "my485nxw",
       "pf": "cses",
       "kind": "problems",
-      "file": "ferris-wheel-my485nxw.c"
+      "topics": "implementation",
+      "files": [
+        "solved/implementation/ferris-wheel-my485nxw.c"
+      ]
     },
     {
       "name": "watermelon",
