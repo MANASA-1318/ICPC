@@ -214,6 +214,18 @@
       "pf": "leetcode",
       "kind": "problems",
       "file": "minimum-lights-to-illuminate-road-my7g7tfx.cpp"
+    },
+    {
+      "name": "Find the town judge",
+      "url": "",
+      "tags": "graphs",
+      "status": "Solved",
+      "lang": "C++",
+      "code": "class Solution {\npublic:\n    int findJudge(int n, vector<vector<int>>& trust) {\n        vector<int> indegree(n+1 , 0);\n        vector<int> outdegree(n + 1 , 0);\n        for(auto &t : trust){\n            indegree[t[1]]++;\n            outdegree[t[0]]++;\n        }\n        for(int i = 1 ; i <= n ; i++){\n            if(indegree[i] == n - 1 && outdegree[i] == 0){\n                return i;\n            }\n        }\n        return -1;\n    }\n};",
+      "id": "my88tve0",
+      "pf": "leetcode",
+      "kind": "problems",
+      "file": "find-the-town-judge-my88tve0.cpp"
     }
   ],
   "book": {
