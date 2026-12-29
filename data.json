@@ -343,6 +343,21 @@
       "files": [
         "graphs/counting-rooms-my8f70xg.cpp"
       ]
+    },
+    {
+      "name": "Flood Fill",
+      "url": "",
+      "tags": "",
+      "status": "Solved",
+      "lang": "C++",
+      "topics": "graphs",
+      "code": "class Solution {\npublic:\n    int m , n , original;\n    void dfs(vector<vector<int>>& image , int i , int j , int color)\n    {\n        if(i < 0 || i >= m || j < 0 || j >= n)return;\n        if(image[i][j] != original)return;\n\n        image[i][j] = color;\n\n        dfs(image , i+1 , j , color);\n        dfs(image , i-1 , j , color);\n        dfs(image , i , j + 1, color);\n        dfs(image , i , j - 1, color);\n    }\n    vector<vector<int>> floodFill(vector<vector<int>>& image, int sr, int sc, int color) {\n        m = image.size();\n        n = image[0].size();\n        original = image[sr][sc];\n        if(original != color){\n            dfs(image , sr , sc , color);\n        }\n        return image;\n    }\n};",
+      "id": "my8gtqam",
+      "pf": "leetcode",
+      "kind": "problems",
+      "files": [
+        "graphs/flood-fill-my8gtqam.cpp"
+      ]
     }
   ],
   "book": {
