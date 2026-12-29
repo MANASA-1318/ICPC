@@ -10,7 +10,10 @@
       "id": "my2wuuxc",
       "pf": "codeforces",
       "kind": "problems",
-      "file": "ascii-art-contest-my2wuuxc.c"
+      "topics": "implementation",
+      "files": [
+        "solved/implementation/ascii-art-contest-my2wuuxc.c"
+      ]
     },
     {
       "name": "Apartments",
