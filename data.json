@@ -171,7 +171,10 @@
       "id": "my63825v",
       "pf": "leetcode",
       "kind": "problems",
-      "file": "traffic-signal-color-my63825v.cpp"
+      "topics": "implementation",
+      "files": [
+        "solved/implementation/traffic-signal-color-my63825v.cpp"
+      ]
     },
     {
       "name": "Power of Two",
