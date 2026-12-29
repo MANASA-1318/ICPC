@@ -216,7 +216,10 @@
       "id": "my651qbu",
       "pf": "leetcode",
       "kind": "problems",
-      "file": "median-in-sorted-array-my651qbu.cpp"
+      "topics": "implementation",
+      "files": [
+        "upsolve/implementation/median-in-sorted-array-my651qbu.cpp"
+      ]
     },
     {
       "name": "Tired Knights",
