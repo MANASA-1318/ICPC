@@ -201,9 +201,9 @@
       "id": "my63r36j",
       "pf": "leetcode",
       "kind": "problems",
-      "topics": "implementation",
+      "topics": "dynamic-arrays",
       "files": [
-        "implementation/two-sum-my63r36j.cpp"
+        "dynamic-arrays/two-sum-my63r36j.cpp"
       ]
     },
     {
