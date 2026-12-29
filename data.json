@@ -328,6 +328,21 @@
       "files": [
         "graphs/find-the-center-of-star-my8ar71x.cpp"
       ]
+    },
+    {
+      "name": "Counting Rooms",
+      "url": "",
+      "tags": "",
+      "status": "Solved",
+      "lang": "C++",
+      "topics": "graphs",
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint n , m ;\nvector <string> g;\n\n//dfs function\nvoid dfs(int i , int j)\n{\n    if(i < 0 || i >= n || j < 0 || j >=m)return;\n    if(g[i][j] != '.')return;\n    \n    g[i][j] = '#';\n\n    dfs(i - 1 , j);\n    dfs(i + 1 , j);\n    dfs(i , j + 1);\n    dfs(i , j - 1);\n}\n\n//main block\nint main()\n{\n    cin >> n >> m;\n    g.resize(n);\n    for(int i = 0 ; i < n ; i++){\n        cin >> g[i];\n    }\n\n    int rooms = 0;\n    for(int i = 0 ; i < n ; i++){\n        for(int j = 0 ; j < m ; j++){\n            if(g[i][j] == '.'){\n                rooms++;\n                dfs(i , j);\n            }\n        }\n    }\n\n    cout << rooms << '\\n';\n}",
+      "id": "my8f70xg",
+      "pf": "cses",
+      "kind": "problems",
+      "files": [
+        "graphs/counting-rooms-my8f70xg.cpp"
+      ]
     }
   ],
   "book": {
