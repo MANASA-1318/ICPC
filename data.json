@@ -358,6 +358,21 @@
       "files": [
         "graphs/flood-fill-my8gtqam.cpp"
       ]
+    },
+    {
+      "name": "Max Area of Island",
+      "url": "",
+      "tags": "",
+      "status": "Solved",
+      "lang": "C++",
+      "topics": "graphs",
+      "code": "class Solution {\npublic:\n    int m , n , current;\n    void dfs(vector<vector<int>>& grid , int i , int j)\n    {\n        if(i < 0 || i >= m || j < 0 || j >= n)return;\n        if(grid[i][j] != 1)return;\n        grid[i][j] = 0;\n        current++;\n\n        dfs(grid , i + 1 , j);\n        dfs(grid , i - 1 , j);\n        dfs(grid , i , j + 1);\n        dfs(grid , i , j - 1);\n    }\n    int maxAreaOfIsland(vector<vector<int>>& grid) {\n        m = grid.size();\n        n = grid[0].size();\n        int best = 0;\n        for(int i = 0 ; i < m ; i++){\n            for(int j = 0 ; j < n ; j++){\n                if(grid[i][j] == 1){\n                    current = 0;\n                    dfs(grid , i , j);\n                    best = max(current , best);\n                }\n    }\n    }\n    return best;\n    }\n};",
+      "id": "my8kbu5j",
+      "pf": "leetcode",
+      "kind": "problems",
+      "files": [
+        "graphs/max-area-of-island-my8kbu5j.cpp"
+      ]
     }
   ],
   "book": {
