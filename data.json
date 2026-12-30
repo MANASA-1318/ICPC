@@ -388,6 +388,21 @@
       "files": [
         "graphs/island-perimeter-my8tr768.cpp"
       ]
+    },
+    {
+      "name": "Building Roads",
+      "url": "",
+      "tags": "",
+      "status": "Solved",
+      "lang": "C++",
+      "topics": "graphs",
+      "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> adj[1000001];\nbool visited[1000001];\n\nvoid dfs(int u){\n    if(visited[u])return;\n    visited[u] = true;\n    for(auto v : adj[u])dfs(u);\n}\n\nint main(){\n    int n , m;\n    cin >> n >> m;\n    for(int i = 0 ; i < m ; i++){\n        int a , b;\n        cin >> a >> b;\n        adj[a].push_back(b);\n        adj[b].push_back(a); \n    }\n    vector<int> connect;\n    for(int i = 1 ; i <= n ; i++){\n        if(!visited[i]){\n            connect.push_back(i);\n            dfs(i);\n        }\n    }\n    cout << connect.size() - 1 << '\\n';\n    for (int k = 1; k < connect.size(); k++) {\n        cout << connect[k - 1] << ' ' << connect[k] << '\\n';\n    }\n}\n\n\n",
+      "id": "my9lhaan",
+      "pf": "cses",
+      "kind": "problems",
+      "files": [
+        "graphs/building-roads-my9lhaan.cpp"
+      ]
     }
   ],
   "book": {
